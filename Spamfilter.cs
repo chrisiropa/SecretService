@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using System.Linq;
+using System.Configuration;
 
 namespace ss
 {
@@ -26,8 +27,12 @@ namespace ss
             
       private void RefreshLists()
       {
-         string blacklistPath = @"C:\Projekte\SS\Blacklist_Email.ini";
-         //string blacklistPath = string.Format("{0}\\{1}", "F:\\SS", blacklistFile);
+         string blacklistPath = ConfigurationManager.AppSettings["BlacklistFilePath"];
+         if (string.IsNullOrWhiteSpace(blacklistPath))
+         {
+            TheSecretService.TheST.ZLog(ELF.ERROR, "Die Konfiguration 'BlacklistFilePath' fehlt oder ist leer.");
+            return;
+         }
          
          try
          {

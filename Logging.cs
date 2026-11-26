@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Configuration;
 
 namespace ss 
 {
@@ -39,7 +40,13 @@ namespace ss
          logZentrale = new LogZentrale(inf, war, err, dev);
          logZentrale.Start();
 
-         logFile = new LogFile("C:\\Projekte\\LOGS\\SS\\ss.log");
+         string logFilePath = ConfigurationManager.AppSettings["LogFilePath"];
+         if (string.IsNullOrWhiteSpace(logFilePath))
+         {
+            throw new ConfigurationErrorsException("Die Konfiguration 'LogFilePath' fehlt oder ist leer.");
+         }
+
+         logFile = new LogFile(logFilePath);
          logZentrale.Register(logFile.Log);
          
          logConsole = new LogConsole();
